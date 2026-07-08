@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    // Firebase / FCM: parses google-services.json and wires Firebase config into the build.
+    alias(libs.plugins.google.services)
 }
 
 android {
@@ -36,6 +38,8 @@ android {
     }
     buildFeatures {
         compose = true
+        // View-based demos (RecyclerView + Paging) use ViewBinding instead of findViewById.
+        viewBinding = true
     }
 }
 
@@ -84,4 +88,30 @@ dependencies {
     // Source: https://mvnrepository.com/artifact/androidx.compose.material/material-icons-core
     implementation("androidx.compose.material:material-icons-core:1.7.8")
 
+
+    // =========================================================================
+    //  Learning-topics dependencies (Deeplinking, FCM, LiveData/Flows, Paging)
+    // =========================================================================
+
+    // Navigation Compose — powers the demo launcher AND deep links (Deeplinking topic).
+    implementation(libs.androidx.navigation.compose)
+
+    // Paging 3 — same PagingSource feeds both the Compose list and the RecyclerView.
+    implementation(libs.androidx.paging.runtime)   // View-based PagingDataAdapter
+    implementation(libs.androidx.paging.compose)   // collectAsLazyPagingItems()
+
+    // View system (RecyclerView demo lives alongside Compose).
+    implementation(libs.androidx.recyclerview)
+    implementation(libs.androidx.fragment.ktx)
+
+    // LiveData + Flow lifecycle integration (LiveData & Flows topic).
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)   // viewModel() in Compose
+    implementation(libs.androidx.lifecycle.runtime.compose)     // collectAsStateWithLifecycle()
+    implementation(libs.androidx.lifecycle.livedata.ktx)        // LiveData core APIs
+    implementation("androidx.compose.runtime:runtime-livedata") // observeAsState() bridge (BOM-versioned)
+
+    // Firebase Cloud Messaging (FCM & notifications topic).
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.messaging)
 }
