@@ -29,13 +29,27 @@ fun sumArray(arr: IntArray): Int = arr.sum()
 // --- Easy ---
 
 /** Return the second largest distinct element in [arr]. */
-fun findSecondLargest(arr: IntArray): Int = TODO()
+fun findSecondLargest(arr: IntArray): Int {
+    var max1 = Int.MIN_VALUE
+    var max2= Int.MIN_VALUE
+    for (ele in arr){
+        if(ele > max1){
+            max2=max1
+            max1=ele
+        }else if(ele > max2 && ele!=max1 ) max2=ele
+    }
+    return max2
+}
 
 /** Return [arr] with duplicate values removed, preserving order. */
-fun removeDuplicates(arr: IntArray): IntArray = TODO()
+fun removeDuplicates(arr: IntArray): IntArray {
+    val set = LinkedHashSet<Int>()
+    for(ele in arr)set.add(ele)
+    return set.toIntArray()
+}
 
 /** Rotate [arr] to the right by [k] positions. */
-fun rotateArrayByK(arr: IntArray, k: Int): IntArray = TODO()
+fun rotateArrayByK(arr: IntArray, k: Int): IntArray = arr.copyOfRange(0,k).reversedArray()
 
 /** Move all zeroes in [arr] to the end while keeping the relative order of non-zero elements. */
 fun moveZerosToEnd(arr: IntArray): IntArray = TODO()
