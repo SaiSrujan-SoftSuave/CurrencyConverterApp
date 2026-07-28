@@ -24,4 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "CurrencyConverter"
 include(":app")
- 
+include(":lib")

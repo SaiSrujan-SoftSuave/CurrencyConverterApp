@@ -2,6 +2,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Required for the currency API calls (was missing before). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android 13+ requires a runtime grant before notifications are shown (FCM demo). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Android 12+ special permission, granted via Settings, not a runtime dialog (AlarmManager demo). -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -15,13 +22,70 @@
             android:name=".MainActivity"
             android:exported="true"
             android:label="@string/app_name"
+            android:screenOrientation="portrait"
             android:theme="@style/Theme.CurrencyConverter">
+
+            <!-- Standard launcher entry. -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
+            <!-- Deeplinking (1): custom scheme currencyapp://learn/deeplink/{itemId}
+                 Always works, no domain ownership needed. Great for testing / other apps. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="currencyapp" android:host="learn" />
+            </intent-filter>
+
+            <!-- Deeplinking (2): https App Link https://currency.example.dev/learn/deeplink/{itemId}
+                 android:autoVerify makes Android fetch /.well-known/assetlinks.json from the host
+                 so the link opens the app directly (no chooser) once verification passes. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="currency.example.dev"
+                    android:pathPrefix="/learn/deeplink" />
+            </intent-filter>
         </activity>
+
+        <!-- View-based Paging demo (launched from the menu via an Intent). -->
+        <activity
+            android:name=".learn.paging.view.CurrencyPagingActivity"
+            android:exported="false"
+            android:label="Paging · RecyclerView" />
+
+        <!-- FCM: receives push messages while the app is running (and data messages always). -->
+        <service
+            android:name=".learn.fcm.CurrencyFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!-- Default channel used by FCM when a *notification* message omits one. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="@string/fcm_default_channel_id" />
+
+        <!-- AIDL / IPC demo: android:process=":remote" starts this Service in a genuinely
+             separate OS process, which is what makes the AIDL call real cross-process IPC. -->
+        <service
+            android:name=".learn.aidl.CurrencyExchangeService"
+            android:process=":remote"
+            android:exported="false" />
+
+        <!-- AlarmManager demo target — the process may be dead when the alarm fires. -->
+        <receiver
+            android:name=".learn.alarmmanager.AlarmReceiver"
+            android:exported="false" />
+
     </application>
 
 </manifest>
