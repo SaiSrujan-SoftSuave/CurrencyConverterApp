@@ -59,6 +59,31 @@ private val topics = listOf(
         launchesActivity = true
     ),
     Topic(
+        "5 · AIDL / IPC (Binder)",
+        "Two OS processes, one interface: prove real cross-process IPC by comparing PIDs.",
+        route = LearnDestinations.AIDL_IPC
+    ),
+    Topic(
+        "6 · Coroutines fundamentals",
+        "Builders, structured concurrency, dispatchers, and cooperative cancellation via a live thread-tagged log.",
+        route = LearnDestinations.COROUTINES
+    ),
+    Topic(
+        "7 · WorkManager",
+        "Deferrable, guaranteed background work that survives process death and reboot.",
+        route = LearnDestinations.WORKMANAGER
+    ),
+    Topic(
+        "8 · AlarmManager",
+        "Precise wall-clock alarms: exact vs inexact, and the Android 12+ special permission.",
+        route = LearnDestinations.ALARMMANAGER
+    ),
+    Topic(
+        "9 · App Functions (reference only)",
+        "Why this demo can't build here, and the real implementation shape.",
+        route = LearnDestinations.APPFUNCTIONS_INFO
+    ),
+    Topic(
         "Currency Converter",
         "The original app screen, now just another destination.",
         route = LearnDestinations.CURRENCY

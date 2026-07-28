@@ -6,6 +6,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Android 13+ requires a runtime grant before notifications are shown (FCM demo). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Android 12+ special permission, granted via Settings, not a runtime dialog (AlarmManager demo). -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 
     <application
         android:allowBackup="true"
@@ -71,6 +73,18 @@
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
             android:value="@string/fcm_default_channel_id" />
+
+        <!-- AIDL / IPC demo: android:process=":remote" starts this Service in a genuinely
+             separate OS process, which is what makes the AIDL call real cross-process IPC. -->
+        <service
+            android:name=".learn.aidl.CurrencyExchangeService"
+            android:process=":remote"
+            android:exported="false" />
+
+        <!-- AlarmManager demo target — the process may be dead when the alarm fires. -->
+        <receiver
+            android:name=".learn.alarmmanager.AlarmReceiver"
+            android:exported="false" />
 
     </application>
 

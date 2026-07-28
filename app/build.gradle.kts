@@ -40,6 +40,8 @@ android {
         compose = true
         // View-based demos (RecyclerView + Paging) use ViewBinding instead of findViewById.
         viewBinding = true
+        // AIDL / IPC demo: AGP 8+ requires explicitly opting in to AIDL compilation.
+        aidl = true
     }
 }
 
@@ -114,4 +116,7 @@ dependencies {
     // Firebase Cloud Messaging (FCM & notifications topic).
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.messaging)
+
+    // WorkManager (WorkManager topic).
+    implementation(libs.androidx.work.runtime)
 }

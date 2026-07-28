@@ -10,10 +10,15 @@ import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
 import dev.example.currencyconverter.data.NetworkModule
 import dev.example.currencyconverter.domain.GetLatestRateUseCase
+import dev.example.currencyconverter.learn.aidl.AidlDemoScreen
+import dev.example.currencyconverter.learn.alarmmanager.AlarmManagerDemoScreen
+import dev.example.currencyconverter.learn.appfunctions.AppFunctionsInfoScreen
+import dev.example.currencyconverter.learn.coroutines.CoroutinesDemoScreen
 import dev.example.currencyconverter.learn.deeplink.DeepLinkScreen
 import dev.example.currencyconverter.learn.fcm.FcmDemoScreen
 import dev.example.currencyconverter.learn.flows.LiveDataFlowScreen
 import dev.example.currencyconverter.learn.paging.PagingComposeScreen
+import dev.example.currencyconverter.learn.workmanager.WorkManagerDemoScreen
 import dev.example.currencyconverter.ui.screens.MainScreen
 import dev.example.currencyconverter.ui.screens.MainViewModel
 
@@ -71,6 +76,31 @@ fun LearnNavHost(
         // ---- Paging (Compose) demo -----------------------------------------
         composable(LearnDestinations.PAGING_COMPOSE) {
             PagingComposeScreen(onBack = { navController.popBackStack() })
+        }
+
+        // ---- AIDL / IPC (Binder) demo ---------------------------------------
+        composable(LearnDestinations.AIDL_IPC) {
+            AidlDemoScreen(onBack = { navController.popBackStack() })
+        }
+
+        // ---- Coroutines fundamentals demo -----------------------------------
+        composable(LearnDestinations.COROUTINES) {
+            CoroutinesDemoScreen(onBack = { navController.popBackStack() })
+        }
+
+        // ---- WorkManager demo ------------------------------------------------
+        composable(LearnDestinations.WORKMANAGER) {
+            WorkManagerDemoScreen(onBack = { navController.popBackStack() })
+        }
+
+        // ---- AlarmManager demo ------------------------------------------------
+        composable(LearnDestinations.ALARMMANAGER) {
+            AlarmManagerDemoScreen(onBack = { navController.popBackStack() })
+        }
+
+        // ---- App Functions (reference only, see docs/10-appfunctions.md) ----
+        composable(LearnDestinations.APPFUNCTIONS_INFO) {
+            AppFunctionsInfoScreen(onBack = { navController.popBackStack() })
         }
     }
 }

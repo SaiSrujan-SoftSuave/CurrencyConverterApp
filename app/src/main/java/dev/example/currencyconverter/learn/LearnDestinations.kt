@@ -30,6 +30,21 @@ object LearnDestinations {
     /** Paging 3 demo rendered with Compose (LazyColumn). */
     const val PAGING_COMPOSE = "paging_compose"
 
+    /** AIDL / IPC (Binder) demo — a same-app remote-process bound Service. */
+    const val AIDL_IPC = "aidl_ipc"
+
+    /** Coroutine builders, structured concurrency, dispatchers, cancellation. */
+    const val COROUTINES = "coroutines"
+
+    /** WorkManager — deferrable, guaranteed background work. */
+    const val WORKMANAGER = "workmanager"
+
+    /** AlarmManager — precise wall-clock alarms, exact vs inexact. */
+    const val ALARMMANAGER = "alarmmanager"
+
+    /** App Functions — reference-only (no working demo, see docs/10-appfunctions.md). */
+    const val APPFUNCTIONS_INFO = "appfunctions_info"
+
     // ---- Deep-link URIs (must match the <intent-filter> entries in AndroidManifest.xml) ----
 
     /** Custom scheme, always available, no domain verification needed. */
