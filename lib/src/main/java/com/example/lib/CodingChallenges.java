@@ -1,6 +1,5 @@
 package com.example.lib;
 
-import java.util.AbstractMap;
 import java.util.List;
 import java.util.Map;
 
@@ -9,7 +8,10 @@ import java.util.Map;
 // =====================================================================
 public final class CodingChallenges {
 
-    private CodingChallenges() {
+    public static void main(String[] args) {
+        // Example usage of the methods
+        int[] arr = {3, 1, 4, 1, 5, 9, 2, 6, 5};
+
     }
 
     // --- Basic ---
