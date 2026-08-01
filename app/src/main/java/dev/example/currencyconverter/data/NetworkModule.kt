@@ -348,8 +348,18 @@ object NetworkModule {
         "zwg" to "",
         "zwl" to "Zimbabwean Dollar"
     )
+    fun provideCurrencyList(): List<String> {
+        return mapOfCurrency.map { (key, value) -> "$value - $key"}
+    }
 
-    const val BASE_URL:String = "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1"
+    fun provideCurrencyRepository(): CurrencyRepository {
+        return CurrencyRepository(provideCurrencyApiService())
+    }
+
+     fun provideCurrencyApiService(): CurrencyApiService {
+        return currencyApiService
+    }
+    const val BASE_URL:String = "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/"
 
     val okhttpClient : okhttp3.OkHttpClient by lazy {
         okhttp3.OkHttpClient.Builder().build()

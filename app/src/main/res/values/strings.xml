@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">CurrencyConverter</string>
+
+    <!-- FCM / notification channels -->
+    <string name="fcm_default_channel_id">currency_alerts</string>
+    <string name="fcm_default_channel_name">Currency Alerts</string>
+    <string name="fcm_default_channel_desc">Rate updates and push notifications</string>
 </resources>
